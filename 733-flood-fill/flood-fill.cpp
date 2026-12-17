@@ -1,30 +1,35 @@
 class Solution {
-    public:
-    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
-     queue<pair<int,int>>q;
-     int n=image.size();
-     int m=image[0].size();
-     vector<vector<int>>vis(n,vector<int>(m,0));
-     q.push({sr,sc});
-     vis[sr][sc]=1;
-     int delRow[]={1,0,-1,0};
-     int delCol[]={0,1,0,-1};
-     int initialColor=image[sr][sc];
-     while(!q.empty()){
-        int row=q.front().first;
-        int col=q.front().second;
+public:
+void bfs(vector<vector<int>>&grid,int r,int c,int color,vector<vector<int>>&vis,int initColor){
+        int n=grid.size();
+        int m=grid[0].size();
+       queue<pair<int,int>>q;
+       q.push({r,c});
+       int delR[]={-1,0,1,0};
+       int delC[]={0,1,0,-1};
+       while(!q.empty()){
+        int r=q.front().first;
+        int c=q.front().second;
+        grid[r][c]=color;
+        vis[r][c]=1;
         q.pop();
-        image[row][col]=color;
         for(int i=0;i<4;i++){
-            int nRow=row+delRow[i];
-            int nCol=col+delCol[i];
-            if(nRow>=0&&nRow<n&&nCol>=0&&nCol<m&&!vis[nRow][nCol]&&image[nRow][nCol]==initialColor){
-        vis[nRow][nCol]=1;
-                q.push({nRow,nCol});
+            int nrow=r+delR[i];
+            int ncol=c+delC[i];
+            if(nrow>=0&&nrow<n&&ncol>=0&&ncol<m&&grid[nrow][ncol]==initColor&&!vis[nrow][ncol]){
+              vis[nrow][ncol]=1;
+              q.push({nrow,ncol});
             }
         }
-     }
-     return image;
-
-    }
+       }
+}
+    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
+        int n=image.size();
+        int m=image[0].size();
+        vector<vector<int>>grid=image;
+        int initColor=image[sr][sc];
+        vector<vector<int>>vis(n,vector<int>(m,0));
+        bfs(grid,sr,sc,color,vis,initColor);
+      return grid;
+            }
 };
